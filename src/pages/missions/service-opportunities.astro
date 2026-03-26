@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import { getServiceOpportunities } from "@/sanity/queries"
+
+const opportunities = await getServiceOpportunities()
+---
+
+<Layout title="Service Opportunities | Grace United Methodist Church">
+  <PageHeader
+    title="Service Opportunities"
+    description="Ways to serve our community through local outreach."
+    breadcrumbs={[
+      { label: "Missions", href: "/missions" },
+      { label: "Service Opportunities", href: "/missions/service-opportunities" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-5">
+        {opportunities.map((opp: any) => (
+          <div class="rounded-lg border bg-white p-8 shadow-sm">
+            <h3 class="font-heading text-xl font-bold">{opp.title}</h3>
+            {opp.schedule && (
+              <p class="mt-1 text-sm text-burgundy">{opp.schedule}</p>
+            )}
+            {opp.description && (
+              <p class="mt-3 leading-relaxed text-muted-foreground">{opp.description}</p>
+            )}
+            {opp.signupUrl && (
+              <a href={opp.signupUrl} target="_blank" rel="noopener noreferrer" class="mt-3 inline-block text-sm font-medium text-burgundy hover:underline">
+                Sign up &rarr;
+              </a>
+            )}
+          </div>
+        ))}
+
+        <div class="rounded-lg border-l-4 border-burgundy bg-white p-6">
+          <p class="text-muted-foreground">
+            Interested in volunteering? Contact the church office at
+            <a href="tel:317-736-7962" class="font-medium text-burgundy hover:underline">(317) 736-7962</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

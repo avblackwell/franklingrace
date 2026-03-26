@@ -1,0 +1,46 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+
+const beliefs = [
+  "We believe in salvation through faith in Jesus Christ.",
+  "We believe in the power and presence of the Holy Spirit.",
+  "We believe in the forgiveness of sins and new life in Christ.",
+  "We believe in the sacraments of Baptism and Holy Communion.",
+  "We believe that we are part of the United Methodist connection — a global community of faith.",
+  "We believe baptism is a sign of God's grace and an entry into the community of faith.",
+  "We believe communion is an act of remembrance and spiritual nourishment open to all.",
+  "We believe in God's coming kingdom of justice, peace, and love.",
+  "We believe the Scriptures are authoritative and sufficient for salvation.",
+]
+---
+
+<Layout title="What We Believe | Grace United Methodist Church">
+  <PageHeader
+    title="What We Believe"
+    description="Our foundational affirmations and United Methodist identity."
+    breadcrumbs={[
+      { label: "About", href: "/about" },
+      { label: "What We Believe", href: "/about/what-we-believe" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-lg leading-relaxed text-muted-foreground">
+          Grace United Methodist Church is part of the United Methodist Church — the second largest
+          Protestant denomination in the United States. We hold to the following affirmations:
+        </p>
+
+        <div class="mt-12 space-y-6">
+          {beliefs.map((belief) => (
+            <div class="border-l-4 border-burgundy bg-white py-4 pr-6 pl-6 shadow-sm">
+              <p class="font-medium leading-relaxed">{belief}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

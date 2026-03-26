@@ -1,0 +1,43 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+
+const partners = [
+  {
+    name: "Otterbein Senior Life",
+    description: "A United Methodist-affiliated senior living community providing compassionate care and services for older adults.",
+  },
+  {
+    name: "University of Indianapolis",
+    description: "A private university affiliated with the United Methodist Church, committed to liberal arts education and community engagement.",
+  },
+  {
+    name: "United Theological Seminary",
+    description: "A graduate school of theology preparing leaders for the church, rooted in the Wesleyan tradition.",
+  },
+]
+---
+
+<Layout title="Institutional Partners | Grace United Methodist Church">
+  <PageHeader
+    title="Institutional Partners"
+    description="Grace UMC partners with organizations in higher education and senior living."
+    breadcrumbs={[
+      { label: "About", href: "/about" },
+      { label: "Institutional Partners", href: "/about/partners" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {partners.map((partner) => (
+          <div class="rounded-lg border bg-white p-8 shadow-sm">
+            <h3 class="font-heading text-xl font-bold">{partner.name}</h3>
+            <p class="mt-3 text-sm leading-relaxed text-muted-foreground">{partner.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

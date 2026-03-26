@@ -1,13 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/montserrat";
+@import "@fontsource-variable/open-sans";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-    --font-heading: var(--font-sans);
-    --font-sans: 'Inter Variable', sans-serif;
+    --font-heading: 'Montserrat Variable', 'Montserrat', sans-serif;
+    --font-sans: 'Open Sans Variable', 'Open Sans', sans-serif;
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -46,85 +47,81 @@
     --radius-2xl: calc(var(--radius) * 1.8);
     --radius-3xl: calc(var(--radius) * 2.2);
     --radius-4xl: calc(var(--radius) * 2.6);
+
+    /*
+     * Grace UMC Brand Palette
+     *
+     * Primary:   Deep Burgundy  #6a0041  — the established Grace UMC brand color
+     * Secondary: Sage Green     #5a7a3a  — refined from current site's #70a94c, more grounded
+     * Accent:    Warm Gold      #C89B3C  — warmth, heritage, welcome
+     * Neutral:   Charcoal       #2D2926  — warm near-black for text
+     * Surface:   Warm Cream     #F7F5F0  — soft warm background
+     */
+    --color-burgundy: #6a0041;
+    --color-burgundy-light: #8a1862;
+    --color-burgundy-dark: #4e0030;
+    --color-burgundy-50: #fdf2f8;
+    --color-burgundy-100: #fbe6f1;
+    --color-sage: #5a7a3a;
+    --color-sage-light: #6f944d;
+    --color-sage-dark: #465f2d;
+    --color-sage-50: #f4f7f0;
+    --color-gold: #C89B3C;
+    --color-gold-light: #D4AD5A;
+    --color-gold-dark: #A07C2E;
+    --color-gold-50: #faf6eb;
+    --color-cream: #F7F5F0;
+    --color-charcoal: #2D2926;
+    --color-warm-gray: #6B6560;
+    --color-warm-gray-light: #9B9590;
 }
 
 :root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
-    --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.205 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
-
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.922 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.87 0 0);
-    --chart-2: oklch(0.556 0 0);
-    --chart-3: oklch(0.439 0 0);
-    --chart-4: oklch(0.371 0 0);
-    --chart-5: oklch(0.269 0 0);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.488 0.243 264.376);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --background: #F7F5F0;
+    --foreground: #2D2926;
+    --card: #ffffff;
+    --card-foreground: #2D2926;
+    --popover: #ffffff;
+    --popover-foreground: #2D2926;
+    --primary: #6a0041;
+    --primary-foreground: #ffffff;
+    --secondary: #f0ede8;
+    --secondary-foreground: #3d3835;
+    --muted: #f0ede8;
+    --muted-foreground: #6B6560;
+    --accent: #C89B3C;
+    --accent-foreground: #2D2926;
+    --destructive: #dc2626;
+    --border: #e5e0d8;
+    --input: #e5e0d8;
+    --ring: #6a0041;
+    --chart-1: #6a0041;
+    --chart-2: #5a7a3a;
+    --chart-3: #C89B3C;
+    --chart-4: #8a1862;
+    --chart-5: #6f944d;
+    --radius: 0.5rem;
+    --sidebar: #F7F5F0;
+    --sidebar-foreground: #2D2926;
+    --sidebar-primary: #6a0041;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f0ede8;
+    --sidebar-accent-foreground: #3d3835;
+    --sidebar-border: #e5e0d8;
+    --sidebar-ring: #6a0041;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
-    }
+  }
   body {
     @apply bg-background text-foreground;
-    }
+  }
   html {
-    @apply font-sans;
-    }
+    @apply scroll-smooth font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
 }

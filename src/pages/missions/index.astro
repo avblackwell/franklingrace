@@ -1,0 +1,31 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+---
+
+<Layout title="Missions | Grace United Methodist Church">
+  <PageHeader
+    title="Missions"
+    description="Serving our community and the world through local outreach and global partnerships."
+    breadcrumbs={[{ label: "Missions", href: "/missions" }]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-5 sm:grid-cols-2">
+        <a href="/missions/service-opportunities" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">Service Opportunities</h3>
+          <p class="mt-2 text-muted-foreground">
+            Local outreach ministries including Care Kits, the Blessing Box, and Soup's On.
+          </p>
+        </a>
+        <a href="/missions/partners" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">Ministry Partners</h3>
+          <p class="mt-2 text-muted-foreground">
+            Missionaries and organizations we support around the world through Faith-Promise giving.
+          </p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

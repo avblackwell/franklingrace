@@ -1,0 +1,35 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+---
+
+<Layout title="About | Grace United Methodist Church">
+  <PageHeader
+    title="About Grace UMC"
+    description="Get to know our church family, our beliefs, and what to expect when you visit."
+    breadcrumbs={[{ label: "About", href: "/about" }]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid gap-6 sm:grid-cols-2">
+        <a href="/about/staff" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">Our Staff</h3>
+          <p class="mt-2 text-sm text-muted-foreground">Meet the pastors and staff who serve our church family.</p>
+        </a>
+        <a href="/about/what-to-expect" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">What to Expect</h3>
+          <p class="mt-2 text-sm text-muted-foreground">Planning your first visit? Here's everything you need to know.</p>
+        </a>
+        <a href="/about/what-we-believe" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">What We Believe</h3>
+          <p class="mt-2 text-sm text-muted-foreground">Learn about our foundational beliefs and United Methodist identity.</p>
+        </a>
+        <a href="/about/partners" class="group rounded-lg border bg-white p-8 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+          <h3 class="font-heading text-xl font-bold group-hover:text-burgundy">Institutional Partners</h3>
+          <p class="mt-2 text-sm text-muted-foreground">Our partnerships with higher education and senior living organizations.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

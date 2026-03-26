@@ -1,0 +1,51 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+
+const steps = [
+  "Log in to your Kroger account at kroger.com",
+  'Navigate to "Community Rewards" in your account settings',
+  'Search for organization code LJ814 or "All Gods Children Preschool Grace UMC"',
+  'Select our organization and click "Save"',
+  "Use your Kroger Plus card when you shop",
+  "Kroger will donate a portion of your purchases to AGC Preschool!",
+]
+---
+
+<Layout title="Kroger Community Rewards | Grace United Methodist Church">
+  <PageHeader
+    title="Kroger Community Rewards"
+    description="Support All God's Children Preschool every time you shop at Kroger."
+    breadcrumbs={[
+      { label: "Preschool", href: "/preschool" },
+      { label: "Kroger Rewards", href: "/preschool/kroger-rewards" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-lg text-muted-foreground">
+          Kroger donates a portion of your purchases to our preschool when you link your
+          Kroger Plus card. It's free and easy to set up!
+        </p>
+
+        <div class="mt-8 space-y-3">
+          {steps.map((step, i) => (
+            <div class="flex gap-4 rounded-lg border bg-white p-5">
+              <span class="flex size-8 shrink-0 items-center justify-center rounded-md bg-burgundy font-heading text-sm font-bold text-white">{i + 1}</span>
+              <p class="text-sm text-muted-foreground">{step}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8 rounded-lg border-l-4 border-burgundy bg-white p-6">
+          <p class="font-heading text-lg font-bold">Organization Code: LJ814</p>
+          <p class="mt-1 text-sm text-muted-foreground">
+            "All Gods Children Preschool Grace UMC"
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

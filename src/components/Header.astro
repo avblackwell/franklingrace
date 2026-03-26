@@ -1,0 +1,108 @@
+---
+import { NAV_ITEMS, SITE } from "@/lib/constants"
+import MobileNav from "@/components/MobileNav"
+import LinkButton from "@/components/LinkButton.astro"
+
+const currentPath = Astro.url.pathname
+---
+
+<header class="sticky top-0 z-50 w-full bg-white shadow-sm">
+  <!-- Top utility bar -->
+  <div class="hidden border-b border-border/50 bg-charcoal text-white/80 sm:block">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-1.5 text-xs sm:px-6 lg:px-8">
+      <div class="flex items-center gap-4">
+        <a href={`tel:${SITE.phone}`} class="transition-colors hover:text-white">{SITE.phone}</a>
+        <span class="text-white/20" aria-hidden="true">&middot;</span>
+        <span>{SITE.address.street}, {SITE.address.city}, {SITE.address.state} {SITE.address.zip}</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href={SITE.liveStreamUrl} target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-white">
+          Watch Live
+        </a>
+        <span class="text-white/20" aria-hidden="true">&middot;</span>
+        <a href="/attendance" class="transition-colors hover:text-white">
+          Record Attendance
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main nav bar -->
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    <!-- Logo / Wordmark -->
+    <a href="/" class="flex items-center gap-2.5 font-heading">
+      <!-- Small cross mark -->
+      <svg class="size-8 text-burgundy" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+        <rect x="14" y="4" width="4" height="24" rx="1" />
+        <rect x="6" y="12" width="20" height="4" rx="1" />
+      </svg>
+      <div class="leading-tight">
+        <span class="block text-lg font-bold tracking-tight text-burgundy">Grace</span>
+        <span class="block text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-warm-gray">United Methodist</span>
+      </div>
+    </a>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden items-center gap-0.5 lg:flex" aria-label="Main navigation">
+      {NAV_ITEMS.map((item) => {
+        const isActive = currentPath.startsWith(item.href)
+        return (
+          <div class="group relative">
+            <a
+              href={item.href}
+              class:list={[
+                "inline-flex items-center gap-1 rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                isActive
+                  ? "text-burgundy"
+                  : "text-foreground/70 hover:bg-secondary hover:text-foreground",
+              ]}
+              aria-current={isActive ? "page" : undefined}
+            >
+              {item.label}
+              {item.children && (
+                <svg class="size-3.5 opacity-40 transition-transform group-hover:rotate-180 group-focus-within:rotate-180" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" />
+                </svg>
+              )}
+            </a>
+            {item.children && (
+              <div class="invisible absolute left-0 top-full pt-2 opacity-0 transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+                <div class="min-w-48 rounded-lg border bg-white p-1.5 shadow-lg">
+                  {item.children.map((child) => (
+                    <a
+                      href={child.href}
+                      class:list={[
+                        "block rounded-md px-3 py-2 text-sm transition-colors",
+                        currentPath === child.href
+                          ? "bg-burgundy-50 text-burgundy font-medium"
+                          : "text-foreground/70 hover:bg-secondary hover:text-foreground",
+                      ]}
+                      aria-current={currentPath === child.href ? "page" : undefined}
+                    >
+                      {child.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        )
+      })}
+    </nav>
+
+    <!-- CTA + Mobile -->
+    <div class="flex items-center gap-3">
+      <LinkButton
+        href={SITE.givingUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="hidden bg-burgundy text-white hover:bg-burgundy-light sm:inline-flex"
+      >
+        Give Online
+      </LinkButton>
+      <div class="lg:hidden">
+        <MobileNav client:load />
+      </div>
+    </div>
+  </div>
+</header>

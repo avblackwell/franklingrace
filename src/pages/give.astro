@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import LinkButton from "@/components/LinkButton.astro"
+import { SITE } from "@/lib/constants"
+
+const methods = [
+  {
+    title: "Online",
+    description: "Give securely online through our NCS Services giving portal. Set up one-time or recurring gifts.",
+  },
+  {
+    title: "In Person",
+    description: "Place your gift in the offering during any worship service, or drop it off at the church office.",
+  },
+  {
+    title: "By Mail",
+    description: `Mail your gift to: Grace UMC, ${SITE.address.street}, ${SITE.address.city}, ${SITE.address.state} ${SITE.address.zip}`,
+  },
+  {
+    title: "Mobile App",
+    description: "Download our church app to give from your phone.",
+  },
+]
+---
+
+<Layout title="Give | Grace United Methodist Church">
+  <PageHeader
+    title="Give"
+    description="Your generosity supports the ministries and missions of Grace UMC."
+    breadcrumbs={[{ label: "Give", href: "/give" }]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl text-center">
+        <p class="text-lg leading-relaxed text-muted-foreground">
+          Thank you for your generosity! Your giving supports worship, outreach, missions,
+          youth and children's programs, and the daily operations of Grace UMC.
+        </p>
+
+        <div class="mt-10">
+          <LinkButton href={SITE.givingUrl} target="_blank" rel="noopener noreferrer" size="lg" class="bg-burgundy text-white hover:bg-burgundy-light">
+            Give Online
+          </LinkButton>
+        </div>
+
+        <div class="mt-12 grid gap-4 text-left sm:grid-cols-2">
+          {methods.map((method) => (
+            <div class="rounded-lg border bg-white p-6 shadow-sm">
+              <h3 class="font-heading text-base font-bold">{method.title}</h3>
+              <p class="mt-2 text-sm text-muted-foreground">{method.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

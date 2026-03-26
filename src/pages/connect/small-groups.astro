@@ -1,0 +1,36 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import { getMinistries } from "@/sanity/queries"
+
+const groups = await getMinistries("small-group")
+---
+
+<Layout title="Small Groups | Grace United Methodist Church">
+  <PageHeader
+    title="Small Groups"
+    description="Connect with others in smaller settings throughout the week."
+    breadcrumbs={[
+      { label: "Connect", href: "/connect" },
+      { label: "Small Groups", href: "/connect/small-groups" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl space-y-4">
+        {groups.map((group: any) => (
+          <div class="rounded-lg border bg-white p-6">
+            <h3 class="font-heading text-lg font-bold">{group.title}</h3>
+            <p class="mt-1 text-sm text-burgundy">
+              {[group.schedule, group.location].filter(Boolean).join(" · ")}
+            </p>
+            {group.description && (
+              <p class="mt-2 text-sm text-muted-foreground">{group.description}</p>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Layout>

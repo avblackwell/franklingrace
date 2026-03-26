@@ -1,0 +1,29 @@
+---
+import { cn } from "@/lib/utils"
+
+interface Props {
+  title: string
+  description: string
+  href: string
+  class?: string
+}
+
+const { title, description, href, class: className } = Astro.props
+---
+
+<a
+  href={href}
+  class={cn(
+    "group flex flex-col rounded-lg border bg-white p-6 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md",
+    className
+  )}
+>
+  <div class="mb-4 flex size-12 items-center justify-center rounded-lg bg-burgundy/8 text-burgundy transition-colors group-hover:bg-burgundy group-hover:text-white">
+    <slot name="icon" />
+  </div>
+  <h3 class="font-heading text-base font-bold">{title}</h3>
+  <p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">{description}</p>
+  <span class="mt-auto pt-4 text-sm font-medium text-burgundy opacity-0 transition-opacity group-hover:opacity-100">
+    Learn more &rarr;
+  </span>
+</a>

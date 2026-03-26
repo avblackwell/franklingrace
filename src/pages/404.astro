@@ -1,0 +1,19 @@
+---
+import Layout from "@/layouts/main.astro"
+import LinkButton from "@/components/LinkButton.astro"
+---
+
+<Layout title="Page Not Found | Grace United Methodist Church">
+  <section class="py-24 sm:py-32">
+    <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+      <p class="font-heading text-sm font-semibold uppercase tracking-widest text-burgundy">404</p>
+      <h1 class="mt-2 font-heading text-4xl font-bold tracking-tight sm:text-5xl">Page Not Found</h1>
+      <p class="mt-4 text-lg text-muted-foreground">
+        Sorry, we couldn't find the page you're looking for.
+      </p>
+      <div class="mt-8">
+        <LinkButton href="/">Go Home</LinkButton>
+      </div>
+    </div>
+  </section>
+</Layout>

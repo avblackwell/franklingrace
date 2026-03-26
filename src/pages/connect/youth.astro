@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import { getMinistries } from "@/sanity/queries"
+
+const youthMinistries = await getMinistries("youth")
+const youth = youthMinistries[0]
+---
+
+<Layout title="Youth | Grace United Methodist Church">
+  <PageHeader
+    title={youth?.title || "ROOTS Youth Ministry"}
+    description="A community of middle and high school students growing in faith together."
+    breadcrumbs={[
+      { label: "Connect", href: "/connect" },
+      { label: "Youth", href: "/connect/youth" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        {youth && (
+          <div class="rounded-lg border-l-4 border-burgundy bg-white p-8 shadow-sm">
+            <h2 class="font-heading text-2xl font-bold">Sunday Evenings</h2>
+            <p class="mt-1 text-lg text-burgundy">{youth.schedule} · {youth.location}</p>
+            {youth.description && (
+              <p class="mt-4 leading-relaxed text-muted-foreground">{youth.description}</p>
+            )}
+          </div>
+        )}
+
+        <div class="mt-12">
+          <h2 class="font-heading text-2xl font-bold">What We're About</h2>
+          <p class="mt-4 leading-relaxed text-muted-foreground">
+            ROOTS Youth Ministry is a place where students can be themselves. We're committed to
+            being accepting, enthusiastic, committed, and authentic. Whether you're exploring
+            faith for the first time or have been in church your whole life, you belong here.
+          </p>
+        </div>
+
+        <div class="mt-12">
+          <h2 class="font-heading text-2xl font-bold">For Parents</h2>
+          <p class="mt-4 leading-relaxed text-muted-foreground">
+            We provide articles, pop culture pamphlets, and conversation tips to help you
+            connect with your teenager about faith and life.
+          </p>
+        </div>
+
+        <div class="mt-8 rounded-lg border bg-white p-6">
+          <h3 class="font-heading font-bold">Contact</h3>
+          <p class="mt-1 text-sm text-muted-foreground">
+            Susan Nyquist, Director of Family Ministries
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import LinkButton from "@/components/LinkButton.astro"
+import { getMinistries } from "@/sanity/queries"
+
+const childrenMinistries = await getMinistries("children")
+---
+
+<Layout title="Children | Grace United Methodist Church">
+  <PageHeader
+    title="Grace Kids"
+    description="Equipping children and families to grow together in faith."
+    breadcrumbs={[
+      { label: "Connect", href: "/connect" },
+      { label: "Children", href: "/connect/children" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <div class="space-y-4">
+          {childrenMinistries.map((ministry: any) => (
+            <div class="rounded-lg border bg-white p-6">
+              <h3 class="font-heading text-lg font-bold">{ministry.title}</h3>
+              {ministry.schedule && (
+                <p class="text-sm text-burgundy">{ministry.schedule}</p>
+              )}
+              {ministry.description && (
+                <p class="mt-2 text-sm text-muted-foreground">{ministry.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-12 rounded-lg border-l-4 border-sage bg-sage-50 p-8">
+          <h2 class="font-heading text-2xl font-bold">VBS 2026</h2>
+          <p class="mt-2 text-lg text-sage-dark">June 15 - 18, 9:00 - 11:30 AM</p>
+          <p class="mt-3 text-muted-foreground">
+            Vacation Bible School is one of the highlights of our year! Registration is now open.
+          </p>
+          <div class="mt-6">
+            <LinkButton href="https://myvbs.org/graceumc2026" target="_blank" rel="noopener noreferrer" class="bg-sage text-white hover:bg-sage-light">
+              Register for VBS
+            </LinkButton>
+          </div>
+        </div>
+
+        <div class="mt-8 rounded-lg border bg-white p-6">
+          <h3 class="font-heading font-bold">Contact</h3>
+          <p class="mt-1 text-sm text-muted-foreground">
+            Susan Nyquist, Director of Family Ministries
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

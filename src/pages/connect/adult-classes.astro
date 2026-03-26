@@ -1,0 +1,59 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import { getMinistries } from "@/sanity/queries"
+
+const adultClasses = await getMinistries("adult-class")
+const smallGroups = await getMinistries("small-group")
+---
+
+<Layout title="Adult Classes | Grace United Methodist Church">
+  <PageHeader
+    title="Adult Classes & Spiritual Formation"
+    description="Sunday School classes and weekday studies for adults."
+    breadcrumbs={[
+      { label: "Connect", href: "/connect" },
+      { label: "Adult Classes", href: "/connect/adult-classes" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <h2 class="font-heading text-2xl font-bold">Sunday School Classes</h2>
+        <div class="mt-6 space-y-3">
+          {adultClasses.map((cls: any) => (
+            <div class="rounded-lg border bg-white p-5">
+              <h3 class="font-heading font-bold">{cls.title}</h3>
+              <p class="text-sm text-muted-foreground">
+                {[cls.location, cls.schedule].filter(Boolean).join(" · ")}
+              </p>
+              {cls.description && (
+                <p class="mt-2 text-sm text-muted-foreground">{cls.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <h2 class="mt-12 font-heading text-2xl font-bold">Weekly Bible & Book Studies</h2>
+        <div class="mt-6 space-y-3">
+          {smallGroups.map((group: any) => (
+            <div class="rounded-lg border bg-white p-5">
+              <h3 class="font-heading font-bold">{group.title}</h3>
+              <p class="text-sm text-muted-foreground">
+                {[group.location, group.schedule].filter(Boolean).join(" · ")}
+              </p>
+              {group.description && (
+                <p class="mt-2 text-sm text-muted-foreground">{group.description}</p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <p class="mt-8 text-sm text-muted-foreground">
+          Upper Room devotionals are available at the Welcome Center for $2.00.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>

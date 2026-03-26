@@ -1,0 +1,95 @@
+---
+import LinkButton from "@/components/LinkButton.astro"
+
+interface Props {
+  title: string
+  subtitle?: string
+  cta?: { label: string; href: string; external?: boolean }
+  secondaryCta?: { label: string; href: string; external?: boolean }
+  image?: string
+  overlay?: boolean
+}
+
+const { title, subtitle, cta, secondaryCta, image, overlay = true } = Astro.props
+---
+
+<section class="relative overflow-hidden bg-burgundy">
+  {image && (
+    <img
+      src={image}
+      alt=""
+      class="absolute inset-0 size-full object-cover"
+      loading="eager"
+    />
+  )}
+  {image && overlay && (
+    <div class="absolute inset-0 bg-gradient-to-br from-burgundy-dark/95 via-burgundy/85 to-burgundy-dark/80" />
+  )}
+  {!image && (
+    <div class="absolute inset-0 bg-gradient-to-br from-burgundy-dark via-burgundy to-burgundy-dark" />
+  )}
+
+  <!-- Subtle geometric accent — stained-glass-inspired light -->
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -top-24 right-0 h-[500px] w-[500px] bg-gradient-to-bl from-gold/10 to-transparent" />
+    <div class="absolute -bottom-32 -left-32 h-[400px] w-[400px] rounded-full bg-white/[0.03]" />
+    <div class="absolute top-1/2 right-1/4 h-px w-48 bg-gradient-to-r from-transparent via-gold/20 to-transparent" />
+  </div>
+
+  <div class="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-28 lg:px-8 lg:py-36">
+    <div class="max-w-2xl">
+      <!-- Small cross accent -->
+      <div class="mb-6 flex items-center gap-3" aria-hidden="true">
+        <div class="h-px w-8 bg-gold/60"></div>
+        <svg class="size-4 text-gold/60" viewBox="0 0 16 16" fill="currentColor">
+          <rect x="7" y="2" width="2" height="12" />
+          <rect x="3" y="6" width="10" height="2" />
+        </svg>
+        <div class="h-px w-8 bg-gold/60"></div>
+      </div>
+
+      <h1 class="font-heading text-4xl font-bold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        {title}
+      </h1>
+      {subtitle && (
+        <p class="mt-6 text-lg leading-relaxed text-white/80 sm:text-xl">
+          {subtitle}
+        </p>
+      )}
+      {(cta || secondaryCta) && (
+        <div class="mt-10 flex flex-wrap gap-4">
+          {cta && (
+            <LinkButton
+              href={cta.href}
+              size="lg"
+              class="bg-gold text-charcoal hover:bg-gold-light"
+              target={cta.external ? "_blank" : undefined}
+              rel={cta.external ? "noopener noreferrer" : undefined}
+            >
+              {cta.label}
+            </LinkButton>
+          )}
+          {secondaryCta && (
+            <LinkButton
+              href={secondaryCta.href}
+              variant="outline"
+              size="lg"
+              class="border-white/25 text-white hover:bg-white/10 hover:text-white"
+              target={secondaryCta.external ? "_blank" : undefined}
+              rel={secondaryCta.external ? "noopener noreferrer" : undefined}
+            >
+              {secondaryCta.label}
+            </LinkButton>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+
+  <!-- Clean bottom edge — subtle arch instead of playful wave -->
+  <div class="absolute -bottom-px left-0 right-0 translate-y-px">
+    <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" class="block w-full" preserveAspectRatio="none">
+      <path d="M0 48h1440V24C1200 4 960 0 720 0S240 4 0 24v24z" fill="var(--background)" />
+    </svg>
+  </div>
+</section>

@@ -1,0 +1,56 @@
+---
+import Layout from "@/layouts/main.astro"
+import PageHeader from "@/components/PageHeader.astro"
+import { getMissionPartners } from "@/sanity/queries"
+import { urlFor } from "@/sanity/client"
+
+const partners = await getMissionPartners()
+---
+
+<Layout title="Ministry Partners | Grace United Methodist Church">
+  <PageHeader
+    title="Ministry Partners"
+    description="Missionaries and organizations we support through Faith-Promise giving."
+    breadcrumbs={[
+      { label: "Missions", href: "/missions" },
+      { label: "Ministry Partners", href: "/missions/partners" },
+    ]}
+  />
+
+  <section class="py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-3xl">
+        <p class="text-lg text-muted-foreground">
+          Grace UMC supports missionaries and organizations around the world through our
+          Faith-Promise Missions Giving program.
+        </p>
+
+        <div class="mt-8 space-y-3">
+          {partners.map((partner: any) => (
+            <div class="flex gap-5 rounded-lg border bg-white p-6">
+              {partner.photo && (
+                <img
+                  src={urlFor(partner.photo).width(80).height(80).url()}
+                  alt={partner.name}
+                  class="size-16 shrink-0 rounded-lg object-cover"
+                />
+              )}
+              <div>
+                <h3 class="font-heading font-bold">{partner.name}</h3>
+                <p class="text-sm text-burgundy">{partner.location}</p>
+                {partner.description && (
+                  <p class="mt-2 text-sm text-muted-foreground">{partner.description}</p>
+                )}
+                {partner.website && (
+                  <a href={partner.website} target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-sm text-burgundy hover:underline">
+                    Visit website &rarr;
+                  </a>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
