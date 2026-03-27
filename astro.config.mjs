@@ -6,13 +6,17 @@ import react from "@astrojs/react"
 import sitemap from "@astrojs/sitemap"
 import sanity from "@sanity/astro"
 
+import cloudflare from "@astrojs/cloudflare";
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://www.franklingrace.org",
   output: "static",
+
   vite: {
     plugins: [tailwindcss()],
   },
+
   integrations: [
     react(),
     sitemap(),
@@ -25,4 +29,6 @@ export default defineConfig({
       // studioBasePath: "/studio",
     }),
   ],
+
+  adapter: cloudflare()
 })
